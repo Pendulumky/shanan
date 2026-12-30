@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-page="settings">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="baiduspider" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5c63'/%3E%3Ctext x='32' y='43' font-size='29' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3EZ1%3C/text%3E%3C/svg%3E">
+<script data-zshell="init">(function(){try{var t=localStorage.getItem("z001_theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}if(window.self!==window.top){document.documentElement.classList.add("z-in-frame");}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Z001 同步与设置 · 跨设备云同步</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper,#f5f6f8);color:var(--ink,#14202e);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+button{cursor:pointer}
+a{color:var(--brand,#0f5c63);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 15px;border-radius:10px;border:1px solid var(--line-2);
+  background:var(--card);color:var(--ink);font-size:13.5px;font-weight:600;
+  line-height:1.4;transition:.15s;text-decoration:none !important
+}
+.btn:hover{border-color:var(--brand);background:var(--brand-soft)}
+.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.btn.danger:hover{background:var(--bad-soft);border-color:var(--bad)}
+
+header.top{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line)}
+.top-inner{max-width:1040px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top-title{font-weight:700;font-size:15.5px;line-height:1.3}
+.top-crumb{color:var(--muted);font-size:12px;margin-top:1px}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 22px 76px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:16px;box-shadow:var(--shadow-sm)}
+.card:first-child{margin-top:0}
+h2{font-size:16.5px;margin:0 0 6px;line-height:1.4}
+p{margin:0 0 10px;color:var(--sub);font-size:13.5px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.spacer{flex:1}
+
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.green{background:var(--ok-soft);color:var(--ok)}
+.pill.red{background:var(--bad-soft);color:var(--bad)}
+.pill.gray{background:var(--paper);border:1px solid var(--line);color:var(--sub);font-weight:600}
+
+.callout{
+  margin-top:12px;padding:12px 14px;border-radius:11px;
+  background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);
+  font-size:13.5px;line-height:1.75;color:var(--ink-2)
+}
+.callout .ct{font-weight:800;color:var(--brand-ink);margin-bottom:3px;font-size:13px}
+.callout.warn{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 28%,transparent)}
+.callout.warn .ct{color:var(--gold)}
+
+.sync-in{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.sync-in input{
+  flex:1;min-width:240px;padding:9px 13px;border-radius:10px;
+  border:1.5px solid var(--line-2);background:var(--card);color:var(--ink);font-size:13.5px;outline:none
+}
+.sync-in input:focus{border-color:var(--brand)}
+.mono{font-family:"Cascadia Mono","Consolas",monospace;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+
+details.guide{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+details.guide summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--brand-ink)}
+details.guide ol{margin:8px 0 0;padding-left:20px;font-size:13px;color:var(--ink-2);line-height:1.9}
+details.guide li{margin-bottom:4px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 14px}
+.sbox{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.sbox .k{font-size:12px;color:var(--sub);font-weight:600}
+.sbox b{display:block;font-size:20px;line-height:1.3;margin-top:2px;color:var(--ink);font-variant-numeric:tabular-nums}
+.sbox small{font-size:11.5px;color:var(--muted)}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.grid2 .card{margin-top:0}
+.tiny{font-size:12px;color:var(--muted);line-height:1.7}
+
+.pair-box{
+  margin-top:12px;padding:12px 14px;border-radius:11px;border:1px dashed var(--brand);
+  background:var(--paper);display:none
+}
+.pair-box.show{display:block}
+.pair-box textarea{
+  width:100%;height:78px;padding:8px 10px;border-radius:8px;border:1px solid var(--line-2);
+  font-family:"Cascadia Mono","Consolas",monospace;font-size:12px;margin-top:6px;resize:none
+}
+
+@media (max-width:860px){
+  .grid2{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .card{padding:16px 14px}
+  .stat-grid{grid-template-columns:1fr}
+}
+</style>
+<style data-zshell="theme">
+/* ==========================================================================
+   Z001 综合能力（一）· Unified Revision Design System (HK-style Light + Dark)
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --paper:#f5f6f8;
+  --bg:#f5f6f8;
+  --card:#ffffff;
+  --ink:#14202e;
+  --ink-2:#33445a;
+  --sub:#5c6c82;
+  --muted:#8b98a9;
+  --line:#e4e8ee;
+  --line-2:#d3dae4;
+  --line-strong:#d3dae4;
+  --brand:#0f5c63;
+  --brand-2:#127c74;
+  --brand-soft:#e6f2f1;
+  --brand-ink:#0b4348;
+  --teal:#0f5c63;
+  --teal-dark:#0b4348;
+  --teal-soft:#e6f2f1;
+  --green:#1c7c54;
+  --green-soft:#e7f5ee;
+  --ok:#1c7c54;
+  --ok-soft:#e7f5ee;
+  --red:#c0392b;
+  --red-soft:#fdecea;
+  --bad:#c0392b;
+  --bad-soft:#fdecea;
+  --gold:#a9761f;
+  --gold-soft:#fbf3e2;
+  --warn:#a9761f;
+  --warn-soft:#fbf3e2;
+  --shadow-sm:0 1px 2px rgba(20,32,46,.05);
+  --shadow:0 1px 3px rgba(20,32,46,.06), 0 8px 24px -12px rgba(20,32,46,.14);
+  --shadow-lg:0 18px 44px -20px rgba(20,32,46,.28);
+  --r:14px;
+  --r-sm:10px;
+  --sidebar:246px;
+}
+
+html[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#0e141b;
+  --bg:#0e141b;
+  --card:#161e27;
+  --ink:#e8eef5;
+  --ink-2:#c3cfdc;
+  --sub:#9aa9ba;
+  --muted:#71818f;
+  --line:#26313d;
+  --line-2:#33414f;
+  --line-strong:#33414f;
+  --brand:#4bb3aa;
+  --brand-2:#5fc7bc;
+  --brand-soft:#122e2d;
+  --brand-ink:#a7e4dd;
+  --teal:#4bb3aa;
+  --teal-dark:#5fc7bc;
+  --teal-soft:#122e2d;
+  --green:#5cc38f;
+  --green-soft:#122a20;
+  --ok:#5cc38f;
+  --ok-soft:#122a20;
+  --red:#f08a80;
+  --red-soft:#331a17;
+  --bad:#f08a80;
+  --bad-soft:#331a17;
+  --gold:#d8ac5c;
+  --gold-soft:#2b2418;
+  --warn:#d8ac5c;
+  --warn-soft:#2b2418;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --shadow:0 1px 3px rgba(0,0,0,.4), 0 10px 30px -16px rgba(0,0,0,.7);
+  --shadow-lg:0 18px 44px -20px rgba(0,0,0,.75);
+}
+
+/* Subject dark-mode harmonious accents */
+html[data-theme="dark"][data-page="zh"]{ --accent:#e09b45; --accent-dark:#efb15f; --accent-soft:#2c2114; }
+html[data-theme="dark"][data-page="en"]{ --accent:#6ca6f8; --accent-dark:#88b8fa; --accent-soft:#142238; }
+html[data-theme="dark"][data-page="logic"]{ --accent:#968ef8; --accent-dark:#ada6fa; --accent-soft:#1f1d38; --violet:#b39ae6; --violet-soft:#221b33; }
+html[data-theme="dark"][data-page="mock"]{ --blue:#6ca6f8; --blue-deep:#88b8fa; --blue-soft:#142238; }
+html[data-theme="dark"][data-page="portal"],
+html[data-theme="dark"][data-page="examinfo"],
+html[data-theme="dark"][data-page="memorize"],
+html[data-theme="dark"][data-page="settings"]{ --accent:#4bb3aa; --accent-dark:#5fc7bc; --accent-soft:#122e2d; }
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.8;
+  letter-spacing:.01em;
+}
+::selection{background:var(--brand-soft);color:var(--brand-ink)}
+
+/* Form inputs dark-mode safety */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+select, textarea{
+  background:var(--card) !important;
+  color:var(--ink) !important;
+  border-color:var(--line-2) !important;
+  color-scheme:inherit;
+}
+input::placeholder, textarea::placeholder{color:var(--muted) !important;opacity:1}
+
+/* ---------- Sidebar Shell Layout ---------- */
+.z-app{display:flex;min-height:100vh}
+.z-sidebar{
+  width:var(--sidebar);flex:0 0 var(--sidebar);position:sticky;top:0;height:100vh;
+  background:var(--card);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;z-index:60;
+}
+.z-brand{padding:19px 18px 14px;border-bottom:1px solid var(--line)}
+.z-brand .z-mark{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.z-brand .z-seal{
+  width:38px;height:38px;border-radius:11px;flex:0 0 38px;
+  background:linear-gradient(140deg,var(--brand) 0%,var(--brand-2) 100%);
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:15.5px;letter-spacing:-.5px;
+  box-shadow:0 4px 12px -4px rgba(15,92,99,.55);
+}
+.z-brand h1{font-size:15.5px;line-height:1.3;margin:0;letter-spacing:.02em;color:var(--ink)}
+.z-brand .z-sub{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.z-nav{padding:10px 10px 14px;overflow-y:auto;flex:1}
+.z-nav .z-grp{font-size:11px;letter-spacing:.14em;color:var(--muted);padding:12px 10px 5px;font-weight:600}
+.z-nav a{
+  display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;
+  color:var(--ink-2);font-size:14px;font-weight:500;margin-bottom:2px;text-decoration:none;
+  transition:background .15s,color .15s;
+}
+.z-nav a .z-ic{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:13px;font-weight:700;opacity:.88;flex:0 0 20px}
+.z-nav a:hover{background:var(--brand-soft);color:var(--brand-ink)}
+.z-nav a.on{background:var(--brand);color:#fff;font-weight:600;box-shadow:var(--shadow-sm)}
+.z-nav a.on .z-ic{opacity:1;color:#fff}
+.z-nav .z-badge{margin-left:auto;font-size:11px;padding:1px 7px;border-radius:20px;background:var(--line);color:var(--sub);font-variant-numeric:tabular-nums}
+.z-nav a.on .z-badge{background:rgba(255,255,255,.22);color:#fff}
+.z-sidefoot{padding:12px 14px;border-top:1px solid var(--line);display:flex;gap:9px;align-items:center}
+.z-switch{position:relative;width:40px;height:22px;border-radius:20px;background:var(--line-2);border:0;flex:0 0 40px;cursor:pointer;padding:0;transition:background .2s}
+.z-switch:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.z-switch.on{background:var(--brand)}
+.z-switch.on:after{left:21px}
+.z-sidefoot .z-lbl{font-size:12.5px;color:var(--sub)}
+.z-sidefoot .z-ver{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.z-syncbtn{
+  display:none;align-items:center;gap:4px;border:1px solid var(--line-2);background:var(--paper);
+  color:var(--ok);border-radius:99px;padding:2px 8px;font-size:11px;font-weight:600;cursor:pointer;
+  white-space:nowrap;line-height:1.5;transition:.15s
+}
+.z-syncbtn:hover{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
+.z-syncbtn.busy{color:var(--brand-ink);border-color:var(--brand);background:var(--brand-soft)}
+.z-syncbtn.err{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.z-synctoast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);
+  background:var(--ink);color:var(--card);border-radius:10px;padding:8px 15px;
+  font-size:13px;opacity:0;pointer-events:none;z-index:120;transition:.22s;
+  box-shadow:0 12px 28px rgba(0,0,0,.22);max-width:90vw;text-align:center
+}
+.z-synctoast.show{opacity:1;transform:translate(-50%,0)}
+
+.z-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.z-mobbar{display:none}
+.z-backdrop{display:none}
+
+/* Hide sidebar inside iframe or active full-screen mock exam */
+html.z-in-frame .z-sidebar,
+html.z-in-frame .z-mobbar,
+html.z-in-frame .z-backdrop,
+body.z-exam-active .z-sidebar,
+body.z-exam-active .z-mobbar,
+body.z-exam-active .z-backdrop{display:none !important}
+
+/* ---------- Unified Frosted Topbar & Main Content ---------- */
+header.top{
+  width:100%;
+  background:color-mix(in srgb,var(--paper) 88%,transparent) !important;
+  backdrop-filter:blur(10px) !important;
+  border-bottom:1px solid var(--line) !important;
+  z-index:35;
+}
+.top .inner, .top-inner, .intro-top .inner{
+  width:100% !important;
+  max-width:1040px !important;
+  padding:10px 22px !important;
+}
+.wrap, .intro-wrap, .result-wrap{
+  width:100% !important;
+  max-width:1040px !important;
+  padding-left:22px !important;
+  padding-right:22px !important;
+}
+#app{width:100%}
+.pbar{background:var(--line) !important}
+@media (max-width:620px){
+  .wrap, .intro-wrap, .result-wrap, .intro-top .inner{
+    padding-left:14px !important;
+    padding-right:14px !important;
+  }
+}
+
+/* ---------- Refined HK Hero & Cards ---------- */
+.hero{
+  border-radius:18px !important;
+  box-shadow:var(--shadow-lg) !important;
+}
+.hero:before{display:none !important}
+.hero:after{
+  width:290px !important;height:290px !important;right:-70px !important;top:-90px !important;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.20),transparent 62%) !important;
+}
+.card, .section, .sum-box, .subject, details.maintain{
+  background:var(--card) !important;
+  border:1px solid var(--line) !important;
+  border-radius:var(--r) !important;
+  box-shadow:var(--shadow-sm) !important;
+  color:var(--ink);
+}
+.subject:hover, .mode:hover, .mode-card:hover, .action-card:hover{
+  box-shadow:var(--shadow) !important;
+}
+
+/* ---------- HK Signature Option Buttons & Rounded-Square Letter Key ---------- */
+.opt{
+  border:1.5px solid var(--line-2) !important;
+  border-radius:11px !important;
+  background:var(--card) !important;
+  color:var(--ink) !important;
+  min-height:48px;
+}
+.opt:hover:not(.locked){
+  border-color:var(--accent, var(--brand)) !important;
+  background:var(--accent-soft, var(--brand-soft)) !important;
+}
+.opt .k{
+  border-radius:7px !important;
+  border:0 !important;
+  background:var(--line) !important;
+  color:var(--sub) !important;
+  font-weight:800 !important;
+  width:24px;height:24px;flex:0 0 24px;
+}
+.opt.picked, .opt.selected{
+  border-color:var(--accent, var(--brand)) !important;
+  background:var(--accent-soft, var(--brand-soft)) !important;
+}
+.opt.picked .k, .opt.selected .k{
+  background:var(--accent, var(--brand)) !important;
+  color:#fff !important;
+}
+.opt.ok{
+  border-color:var(--ok) !important;
+  background:var(--ok-soft) !important;
+}
+.opt.ok .k{
+  background:var(--ok) !important;
+  color:#fff !important;
+}
+.opt.bad{
+  border-color:var(--bad) !important;
+  background:var(--bad-soft) !important;
+}
+.opt.bad .k{
+  background:var(--bad) !important;
+  color:#fff !important;
+}
+
+/* ---------- Explanation Boxes ---------- */
+.exp.good, .qexp.good{
+  background:var(--ok-soft) !important;
+  border:1px solid color-mix(in srgb, var(--ok) 32%, transparent) !important;
+  color:var(--ink) !important;
+}
+.exp.err, .qexp.err{
+  background:var(--bad-soft) !important;
+  border:1px solid color-mix(in srgb, var(--bad) 32%, transparent) !important;
+  color:var(--ink) !important;
+}
+.tipbox, .tip, .rec{
+  background:var(--gold-soft) !important;
+  border-color:color-mix(in srgb, var(--gold) 30%, transparent) !important;
+  color:var(--ink-2) !important;
+}
+.tipbox b, .tip b, .rec b{color:var(--gold) !important}
+
+/* ---------- Buttons ---------- */
+.btn, button.btn{
+  border-radius:10px !important;
+  border-color:var(--line-2);
+  background:var(--card);
+  color:var(--ink);
+}
+.btn:hover, button.btn:hover{
+  border-color:var(--accent, var(--brand));
+  background:var(--accent-soft, var(--brand-soft));
+  color:var(--ink);
+}
+.btn.primary, button.btn.primary{
+  background:var(--accent, var(--brand)) !important;
+  border-color:var(--accent, var(--brand)) !important;
+  color:#fff !important;
+}
+.subject .btn.primary{
+  background:var(--c) !important;
+  border-color:var(--c) !important;
+  color:#fff !important;
+}
+.btn.primary:hover, button.btn.primary:hover{
+  filter:brightness(1.06);
+  color:#fff !important;
+}
+.btn.ghost, button.btn.ghost{
+  background:transparent !important;
+  border-color:transparent;
+  color:var(--sub) !important;
+}
+.quick button.btn.ghost{
+  border:1px solid var(--line-2) !important;
+  background:var(--card) !important;
+  color:var(--sub) !important;
+}
+.btn.ghost:hover, button.btn.ghost:hover{
+  background:var(--brand-soft) !important;
+  color:var(--brand-ink) !important;
+}
+
+/* ---------- Dark Mode Deep Overrides (Zero White Boxes / Zero Low Contrast) ---------- */
+html[data-theme="dark"] .mode,
+html[data-theme="dark"] .mode-card,
+html[data-theme="dark"] .action-card,
+html[data-theme="dark"] .subtab,
+html[data-theme="dark"] .scope-chip,
+html[data-theme="dark"] .quick button,
+html[data-theme="dark"] .pill,
+html[data-theme="dark"] .chip,
+html[data-theme="dark"] .markbtn,
+html[data-theme="dark"] .ac,
+html[data-theme="dark"] .hnav,
+html[data-theme="dark"] .htable,
+html[data-theme="dark"] .mn,
+html[data-theme="dark"] .cardbtns button,
+html[data-theme="dark"] .setcard,
+html[data-theme="dark"] .official-link,
+html[data-theme="dark"] .top-right a,
+html[data-theme="dark"] .review-filter,
+html[data-theme="dark"] .qblock,
+html[data-theme="dark"] .passage,
+html[data-theme="dark"] .eside,
+html[data-theme="dark"] .etabs,
+html[data-theme="dark"] .enav,
+html[data-theme="dark"] .navnum,
+html[data-theme="dark"] .navbtns button,
+html[data-theme="dark"] .modal,
+html[data-theme="dark"] .mnum,
+html[data-theme="dark"] .rsection,
+html[data-theme="dark"] .review-q,
+html[data-theme="dark"] .review-group,
+html[data-theme="dark"] .pass{
+  background:var(--card) !important;
+  border-color:var(--line-2) !important;
+  color:var(--ink) !important;
+}
+
+html[data-theme="dark"] .material,
+html[data-theme="dark"] .pass .hd,
+html[data-theme="dark"] .review .e,
+html[data-theme="dark"] .rq .e,
+html[data-theme="dark"] .review-exp,
+html[data-theme="dark"] .res-stat,
+html[data-theme="dark"] .stat-box,
+html[data-theme="dark"] .answer-card,
+html[data-theme="dark"] .htable th,
+html[data-theme="dark"] .esection,
+html[data-theme="dark"] .notice-box,
+html[data-theme="dark"] .saved-banner,
+html[data-theme="dark"] .rexp,
+html[data-theme="dark"] .review-group .rgpass,
+html[data-theme="dark"] .badge,
+html[data-theme="dark"] .tag.gray,
+html[data-theme="dark"] .qtag,
+html[data-theme="dark"] .mastery.d,
+html[data-theme="dark"] .maintain-body code,
+html[data-theme="dark"] kbd{
+  background:#1b2531 !important;
+  border-color:var(--line) !important;
+  color:var(--ink-2) !important;
+}
+
+html[data-theme="dark"] .pass .body,
+html[data-theme="dark"] .pass .body p.sub,
+html[data-theme="dark"] .review .a,
+html[data-theme="dark"] .review-opts,
+html[data-theme="dark"] .hsec h3,
+html[data-theme="dark"] .hsec p,
+html[data-theme="dark"] .hsec ul,
+html[data-theme="dark"] .htable td:first-child,
+html[data-theme="dark"] .vw .r,
+html[data-theme="dark"] .fc .col,
+html[data-theme="dark"] .ropt,
+html[data-theme="dark"] .modal p,
+html[data-theme="dark"] .modal li{
+  color:var(--ink-2) !important;
+}
+
+html[data-theme="dark"] .fc .face{
+  background:linear-gradient(160deg,#18222e,#121a23) !important;
+  border-color:var(--line-2) !important;
+}
+html[data-theme="dark"] .practice-banner{
+  background:linear-gradient(100deg,#12292a,#15232b) !important;
+  border-color:#224646 !important;
+}
+html[data-theme="dark"] .traps{
+  background:var(--red-soft) !important;
+  border-color:color-mix(in srgb, var(--red) 35%, transparent) !important;
+}
+html[data-theme="dark"] .traps ul{color:var(--ink-2) !important}
+html[data-theme="dark"] .bar,
+html[data-theme="dark"] .mini-bar,
+html[data-theme="dark"] .progress,
+html[data-theme="dark"] .daybar{
+  background:#232f3d !important;
+}
+html[data-theme="dark"] table.stat td,
+html[data-theme="dark"] .vw,
+html[data-theme="dark"] .struct td{
+  border-color:var(--line) !important;
+}
+html[data-theme="dark"] .wd:hover{background:#3a3118 !important}
+html[data-theme="dark"] mark{background:#4d3f12 !important;color:#fff !important}
+html[data-theme="dark"] .subtab.active,
+html[data-theme="dark"] .scope-chip.on,
+html[data-theme="dark"] .quick button.on,
+html[data-theme="dark"] .setcard.on,
+html[data-theme="dark"] .review-filter.on,
+html[data-theme="dark"] .nav button.active,
+html[data-theme="dark"] .hnav button.active,
+html[data-theme="dark"] .ac.done{
+  background:var(--accent-soft, var(--brand-soft)) !important;
+  border-color:var(--accent, var(--brand)) !important;
+  color:var(--accent-dark, var(--brand-ink)) !important;
+}
+html[data-theme="dark"] .eactions .pill{
+  background:rgba(255,255,255,.16) !important;
+  border-color:transparent !important;
+  color:#fff !important;
+}
+html[data-theme="dark"] .etab.on{
+  color:var(--ink) !important;
+  border-bottom-color:var(--brand) !important;
+}
+html[data-theme="dark"] .opt.selected .radio{
+  border-color:var(--brand) !important;
+}
+html[data-theme="dark"] .opt.selected .radio:after{
+  background:var(--brand) !important;
+}
+html[data-theme="dark"] .qblock.current{
+  border-color:var(--brand) !important;
+  box-shadow:0 0 0 2px rgba(75,179,170,.22) !important;
+}
+html[data-theme="dark"] .timewarn{
+  background:#2b2418 !important;
+  border-color:#785b25 !important;
+  color:#f2c97d !important;
+}
+html[data-theme="dark"] .navnum.marked,
+html[data-theme="dark"] .mnum.marked{
+  color:var(--red) !important;
+  box-shadow:0 0 0 1px var(--red) inset !important;
+}
+html[data-theme="dark"] .z-nav a.on{
+  background:#116e69 !important;
+  color:#ffffff !important;
+}
+html[data-theme="dark"] .z-nav a.on .z-badge{
+  background:rgba(255,255,255,.20) !important;
+  color:#ffffff !important;
+}
+html[data-theme="dark"] .btn.primary,
+html[data-theme="dark"] button.btn.primary{
+  background:#12746e !important;
+  border-color:#12746e !important;
+  color:#ffffff !important;
+}
+html[data-theme="dark"] .subject .btn.primary{
+  background:var(--c) !important;
+  border-color:var(--c) !important;
+  color:#ffffff !important;
+}
+html[data-theme="dark"][data-page="zh"] .btn.primary,
+html[data-theme="dark"][data-page="zh"] button.btn.primary{
+  background:#b86814 !important;
+  border-color:#b86814 !important;
+}
+html[data-theme="dark"][data-page="en"] .btn.primary,
+html[data-theme="dark"][data-page="en"] button.btn.primary{
+  background:#2864d6 !important;
+  border-color:#2864d6 !important;
+}
+html[data-theme="dark"][data-page="logic"] .btn.primary,
+html[data-theme="dark"][data-page="logic"] button.btn.primary{
+  background:#554dd6 !important;
+  border-color:#554dd6 !important;
+}
+html[data-theme="dark"] .opt.ok .k{
+  background:#1c8557 !important;
+  color:#ffffff !important;
+}
+html[data-theme="dark"] .opt.bad .k{
+  background:#c43f33 !important;
+  color:#ffffff !important;
+}
+html[data-theme="dark"] .opt.picked .k,
+html[data-theme="dark"] .opt.selected .k{
+  background:#12746e !important;
+  color:#ffffff !important;
+}
+html[data-theme="dark"] .pill.green{
+  background:var(--ok-soft) !important;
+  border-color:transparent !important;
+  color:var(--ok) !important;
+}
+html[data-theme="dark"] .pill.red{
+  background:var(--bad-soft) !important;
+  border-color:transparent !important;
+  color:var(--bad) !important;
+}
+html[data-theme="dark"] .pill.on,
+html[data-theme="dark"] .chip.active,
+html[data-theme="dark"] .navnum.current,
+html[data-theme="dark"] .mnum.current{
+  background:#12746e !important;
+  border-color:#12746e !important;
+  color:#ffffff !important;
+}
+html[data-theme="dark"] .navnum.answered:not(.current),
+html[data-theme="dark"] .mnum.answered{
+  background:#1b2c44 !important;
+  border-color:#3a6298 !important;
+  color:#c5dcff !important;
+}
+html[data-theme="dark"] .qnumber{
+  background:#1b2531 !important;
+  border-color:#3b5274 !important;
+  color:#c5dcff !important;
+}
+html[data-theme="dark"] .avatar{background:#1b2531 !important}
+html[data-theme="dark"] .cand b{color:#7cb2ff !important}
+html[data-theme="dark"] .rno{background:#1b2c44 !important;color:#8ebaff !important}
+html[data-theme="dark"] .nav button:hover,
+html[data-theme="dark"] .hnav button:hover,
+html[data-theme="dark"] .refresh:hover{
+  background:#1d2733 !important;
+  color:var(--ink) !important;
+}
+html[data-theme="dark"] .stage,
+html[data-theme="dark"] .stage iframe{background:var(--paper) !important}
+html[data-theme="dark"] .toast{background:#e8eef5 !important;color:#0e141b !important}
+html[data-theme="dark"] .btn.light{background:#e8eef5 !important;color:#0e141b !important}
+html[data-theme="dark"] .en .qno,
+html[data-theme="dark"] .review .rq .en{color:var(--ink) !important}
+html[data-theme="dark"] .review div[style*="color:#3b4149"]{color:var(--ink-2) !important}
+html[data-theme="dark"] div[style*="background:#fbfbfc"]{background:#1b2531 !important;color:var(--ink-2) !important}
+
+/* Mock intro & result harmonized to HK teal */
+body[data-page="mock"] .intro-top,
+body[data-page="mock"] .result-top{
+  background:linear-gradient(135deg,#0b4348 0%,#0f5c63 48%,#157f74 100%) !important;
+}
+body[data-page="mock"] .blogo{color:#0f5c63 !important}
+body[data-page="mock"] .badge{background:var(--brand-soft);color:var(--brand-ink)}
+body[data-page="mock"] .struct td:first-child,
+body[data-page="mock"] .rsection .sc,
+body[data-page="mock"] .notice-box b,
+body[data-page="mock"] details.notice summary,
+body[data-page="mock"] .official-link{color:var(--brand-ink) !important}
+body[data-page="mock"] .intro-wrap .btn.primary,
+body[data-page="mock"] .result-wrap .btn.primary{
+  background:var(--brand) !important;border-color:var(--brand) !important;
+}
+body[data-page="mock"] .setcard.on{
+  border-color:var(--brand) !important;background:var(--brand-soft) !important;
+  box-shadow:0 0 0 1px var(--brand) inset !important;
+}
+
+/* ---------- Responsive Sidebar Drawer (matching HK <= 1023px) ---------- */
+@media (max-width:1023px){
+  .z-sidebar{
+    position:fixed;left:0;top:0;transform:translateX(-100%);
+    transition:transform .25s ease;box-shadow:var(--shadow-lg);
+    height:100vh;height:100dvh;overflow-y:auto;padding-bottom:20px;
+  }
+  .z-sidebar.open{transform:none}
+  .z-backdrop{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:55;
+    -webkit-tap-highlight-color:transparent;touch-action:none;
+  }
+  .z-backdrop.show{display:block}
+  body.z-nav-open{overflow:hidden}
+  .z-mobbar{
+    display:flex;align-items:center;gap:10px;padding:10px 14px;
+    background:var(--card);border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:45;
+  }
+  .z-mobbtn{
+    border:1px solid var(--line-2);background:var(--card);color:var(--ink);
+    border-radius:8px;padding:5px 10px;font-size:14px;font-weight:700;cursor:pointer;
+  }
+  .z-mobbar strong{font-size:14.5px;color:var(--ink)}
+  .z-mobbar .z-sp{flex:1}
+  header.top{top:49px}
+  .top .inner, .top-inner{padding:9px 14px !important}
+}
+@media print{
+  .z-sidebar,.z-mobbar,.z-backdrop{display:none !important}
+}
+</style>
+</head>
+<body data-page="settings">
+<div class="z-app">
+  <aside class="z-sidebar" id="zSidebar" aria-label="主侧边栏导航">
+    <div class="z-brand">
+      <a class="z-mark" href="Z001综合能力刷题台.html">
+        <div class="z-seal">Z1</div>
+        <div>
+          <h1>Z001 综合能力</h1>
+          <div class="z-sub">2027 Revision</div>
+        </div>
+      </a>
+    </div>
+    <nav class="z-nav"><div class="z-grp">开始</div><a href="Z001综合能力刷题台.html"><span class="z-ic">◎</span><span>总览仪表盘</span></a><a href="Z001考试资讯.html"><span class="z-ic">◫</span><span>考试资讯</span><span class="z-badge">香港</span></a><div class="z-grp">每日记忆</div><a href="Z001背诵记忆.html"><span class="z-ic">✦</span><span>每日背诵</span><span class="z-badge">SRS</span></a><div class="z-grp">三科精刷</div><a href="Z001中华文化刷题台.html"><span class="z-ic">文</span><span>中华文化</span><span class="z-badge">55分</span></a><a href="Z001英语运用刷题台.html"><span class="z-ic">英</span><span>英语运用</span><span class="z-badge">50分</span></a><a href="Z001逻辑推理刷题台.html"><span class="z-ic">逻</span><span>逻辑推理</span><span class="z-badge">45分</span></a><div class="z-grp">综合实战</div><a href="Z001题库练习.html"><span class="z-ic">✓</span><span>三科题库练习</span><span class="z-badge">2400</span></a><a href="Z001机考模拟.html"><span class="z-ic">⏱</span><span>全卷机考模拟</span><span class="z-badge">5套</span></a><div class="z-grp">系统</div><a href="Z001同步设置.html" class="on"><span class="z-ic">⚙</span><span>同步与设置</span><span class="z-badge">☁</span></a></nav>
+    <div class="z-sidefoot">
+      <button class="z-switch" id="zThemeBtn" type="button" title="切换深色模式" aria-label="切换深色模式"></button>
+      <span class="z-lbl">深色</span>
+      <button class="z-syncbtn" id="zSyncDesk" type="button" title="云端同步状态">☁</button>
+      <span class="z-ver">v10</span>
+    </div>
+  </aside>
+  <div class="z-backdrop" id="zBackdrop"></div>
+  <div class="z-main">
+    <div class="z-mobbar">
+      <button class="z-mobbtn" id="zMenuBtn" type="button" aria-label="打开菜单">☰</button>
+      <strong>Z001 同步与设置</strong>
+      <span class="z-sp"></span>
+      <button class="z-syncbtn" id="zSyncMob" type="button" title="云端同步状态">☁</button>
+      <a class="z-mobbtn" href="Z001同步设置.html" title="同步与设置" aria-label="同步与设置" style="text-decoration:none">⚙</a>
+      <button class="z-mobbtn" id="zMobThemeBtn" type="button" title="切换深色模式" aria-label="切换深色模式">☾</button>
+    </div>
+
+<header class="top">
+  <div class="top-inner">
+    <div>
+      <div class="top-title">同步与设置</div>
+      <div class="top-crumb">跨设备 GitHub Gist 云端同步 · 全站数据备份 · 外观与防收录说明</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<script id="settings-meta" type="application/json">{"version":"v10 · 2026-12-30"}</script>
+<script>
+(function(){
+  "use strict";
+  var META = JSON.parse(document.getElementById('settings-meta').textContent);
+  var app = document.getElementById('app');
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function readJson(k){ try{ var r = localStorage.getItem(k); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+  function copyText(str){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(str).then(function(){ return true; }).catch(function(){ return fallbackCopy(str); });
+    }
+    return Promise.resolve(fallbackCopy(str));
+  }
+  function fallbackCopy(str){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = str; ta.setAttribute('readonly','');
+      ta.style.position = 'fixed'; ta.style.top = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove(); return ok;
+    }catch(e){ return false; }
+  }
+
+  function summarizeStores(){
+    var zh = readJson('z001_v1') || {};
+    var en = readJson('z001_en_v1') || {};
+    var lg = readJson('z001_logic_v1') || {};
+    var srs = readJson('z001_srs_v1') || {};
+    var chk = readJson('z001_exam_check_v1') || {};
+    var mk = readJson('z001_mock_v1');
+    var srsCards = srs.cards || {};
+    var srsLearned = Object.keys(srsCards).filter(function(k){ return srsCards[k] && srsCards[k].st > 0; }).length;
+    var srsMast = Object.keys(srsCards).filter(function(k){ return srsCards[k] && srsCards[k].st >= 3; }).length;
+    return [
+      { k:'中华文化', v: Object.keys(zh.stat||{}).length + ' 题', sub:'错题 ' + Object.keys(zh.wrong||{}).length + ' 条' },
+      { k:'英语运用', v: Object.keys(en.stat||{}).length + ' 题', sub:'错题 ' + Object.keys(en.wrong||{}).length + ' · 旧词卡 ' + Object.keys(en.card||{}).length },
+      { k:'逻辑推理', v: Object.keys(lg.stat||{}).length + ' 题', sub:'错题 ' + Object.keys(lg.wrong||{}).length + ' · 模拟 ' + ((lg.exams||[]).length) + ' 次' },
+      { k:'每日背诵 SRS', v: srsLearned + ' 张', sub:'已掌握 ' + srsMast + ' 张 · 打卡 ' + Object.keys(srs.daily||{}).length + ' 天' },
+      { k:'香港报考清单', v: Object.keys(chk).length + ' / 12', sub:'已勾选准备项' },
+      { k:'全卷机考中断存档', v: (mk && mk.endAt > Date.now()) ? ('模拟卷 ' + String.fromCharCode(65+(mk.setIdx||0))) : '无', sub: (mk && mk.endAt > Date.now()) ? ('已答 ' + Object.keys(mk.answers||{}).length + ' / 70 题') : '交卷后自动清零' }
+    ];
+  }
+
+  function render(){
+    var S = window.Z001Sync;
+    var cfg = S ? S.loadConfig() : { token:'', gistId:'', auto:true, lastSync:0, lastErr:'', user:'' };
+    var synced = !!cfg.token;
+    var lastTxt = cfg.lastSync ? new Date(cfg.lastSync).toLocaleString('zh-CN') : '尚未同步';
+    var pill = synced
+      ? (cfg.lastErr ? '<span class="pill red">连接异常</span>' : '<span class="pill green">已连接' + (cfg.user ? ' · @' + esc(cfg.user) : '') + '</span>')
+      : '<span class="pill gray">未启用（仅存本机）</span>';
+
+    var tiles = summarizeStores().map(function(x){
+      return '<div class="sbox"><div class="k">' + esc(x.k) + '</div><b>' + esc(x.v) + '</b><small>' + esc(x.sub) + '</small></div>';
+    }).join('');
+
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+    app.innerHTML =
+      '<section class="card">' +
+        '<div class="between">' +
+          '<div><h2>☁ 跨设备云端同步（电脑 · 平板 · 手机）</h2>' +
+          '<p style="margin-bottom:0">使用你自己的私人 GitHub Secret Gist 免费同步全部 6 项进度（三科刷题统计与错题本、每日背诵 SRS 遗忘曲线、香港报考清单与机考中断进度），多设备自动智能合并、互不覆盖。</p></div>' +
+          pill +
+        '</div>' +
+        (synced ? (
+          '<div class="callout">' +
+            '<div class="ct">◆ 同步状态</div>' +
+            '上次同步：<b>' + esc(lastTxt) + '</b>' +
+            (cfg.gistId ? '　·　Gist ID：<code class="mono">' + esc(cfg.gistId.slice(0, 10)) + '…</code>' : '') +
+            '　·　文件：<code class="mono">z001-revision-progress.json</code>' +
+            (cfg.lastErr ? '<div style="color:var(--bad);margin-top:4px">▲ ' + esc(cfg.lastErr) + '</div>' : '') +
+          '</div>' +
+          '<div class="row" style="margin:14px 0 12px"><span style="font-size:13.5px;color:var(--ink)">作答、背诵及打开页面时自动同步（4 秒防抖）</span><span class="spacer"></span>' +
+            '<button type="button" class="z-switch' + (cfg.auto ? ' on' : '') + '" id="autoBtn" aria-label="开关自动同步"></button></div>' +
+          '<div class="row">' +
+            '<button type="button" class="btn primary" id="syncNowBtn">立即同步</button>' +
+            '<button type="button" class="btn" id="copyPairBtn">📋 复制配对码（给平板 / 手机）</button>' +
+            '<button type="button" class="btn danger" id="discBtn">断开此设备同步</button>' +
+          '</div>' +
+          '<div class="pair-box" id="pairBox"><div style="font-size:12.5px;font-weight:700;color:var(--brand-ink)">请手动全选复制以下配对码（勿公开分享，含个人 Gist 密钥）：</div><textarea id="pairTa" readonly></textarea></div>' +
+          '<p class="tiny" style="margin-top:10px">在平板或手机上同步：点「复制配对码」通过微信文件传输助手或备忘录发给另一台设备，打开本站「同步与设置」粘贴并连接即可，无需再次登录 GitHub。密钥仅存在各设备浏览器本机，绝不会写入公开网页。</p>'
+        ) : (
+          '<div class="sync-in">' +
+            '<input id="tokenIn" type="password" placeholder="粘贴 GitHub Token（ghp_…）或他机配对码（Z001-SYNC:…）" autocomplete="off">' +
+            '<button type="button" class="btn" id="eyeBtn" title="显示或隐藏">👁</button>' +
+            '<button type="button" class="btn primary" id="connBtn">连接并同步</button>' +
+          '</div>' +
+          '<p class="tiny" style="margin-top:8px">提示：如果你此前已经为隔壁地产复习站生成过带 <code class="mono">gist</code> 权限的 GitHub Token，可以直接复用同一个 Token！本站会单独创建 <code class="mono">z001-revision-progress.json</code> 私人 Gist，与地产站完全隔离、互不干扰。</p>'
+        )) +
+        '<details class="guide"' + (synced ? '' : ' open') + '>' +
+          '<summary>📖 30 秒免费配置教程（电脑 → 平板 / 手机）</summary>' +
+          '<ol>' +
+            '<li>点击打开 <a href="https://github.com/settings/tokens/new?scopes=gist&description=Z001-Revision-Sync" target="_blank" rel="noopener">GitHub 生成 Token 页面 ↗</a>（已自动只勾选 <b>gist</b> 单一最小权限，不会访问你的任何代码仓库）。</li>' +
+            '<li><b>Expiration</b> 建议选 <b>No expiration</b>（或 90 天），拉到页面最底部点绿色按钮 <b>Generate token</b>。</li>' +
+            '<li>复制生成的 <code class="mono">ghp_…</code> 字符串，粘贴到上方输入框，点击「连接并同步」。</li>' +
+            '<li>连接成功后，点「📋 复制配对码」发到你的平板或手机，在对应设备的「同步与设置」页面粘贴连接，即可实现多端自动同步！</li>' +
+          '</ol>' +
+        '</details>' +
+      '</section>' +
+
+      '<section class="card">' +
+        '<h2>全站进度总览与本地 JSON 一键备份</h2>' +
+        '<p>一次打包导出或导入全部 6 项本地数据（不含同步密钥，安全可保存）。导入采用智能合并，不会覆盖已有的更高练习或背诵进度。</p>' +
+        '<div class="stat-grid">' + tiles + '</div>' +
+        '<div class="row">' +
+          '<button type="button" class="btn primary" id="expAllBtn">导出全站完整备份 JSON</button>' +
+          '<button type="button" class="btn" id="impAllBtn">导入并合并备份</button>' +
+          '<span class="spacer"></span>' +
+          '<button type="button" class="btn danger" id="resetAllBtn">清空全部学习记录</button>' +
+          '<input type="file" id="impFile" accept=".json,application/json" style="display:none">' +
+        '</div>' +
+      '</section>' +
+
+      '<div class="grid2">' +
+        '<section class="card">' +
+          '<h2>本机外观偏好</h2>' +
+          '<p>深浅色模式仅保存在当前设备（<code class="mono">z001_theme</code>），不随云端同步，方便电脑用浅色、手机/平板夜间用深色。</p>' +
+          '<div class="row" style="margin-top:8px"><span style="font-size:13.5px">当前设备深色模式</span><span class="spacer"></span>' +
+            '<button type="button" class="z-switch' + (dark ? ' on' : '') + '" id="localThemeBtn" aria-label="切换深色模式"></button></div>' +
+        '</section>' +
+        '<section class="card">' +
+          '<h2>隐私与防搜索引擎收录状态</h2>' +
+          '<p>本站所有 9 个页面均已内置 <code class="mono">noindex, nofollow, noarchive</code> 元标签与 <code class="mono">no-referrer</code>，部署包附带 <code class="mono">robots.txt</code> 全站禁止抓取及隐蔽子路径保护。</p>' +
+          '<div class="tiny">版本：<b>' + esc(META.version) + '</b> · 9 页面静态离线架构 · 本地与 GitHub Pages 均可全功能运行。</div>' +
+        '</section>' +
+      '</div>';
+
+    // Bind sync actions
+    if(synced){
+      document.getElementById('autoBtn').onclick = function(){
+        var c = S.loadConfig(); c.auto = !c.auto; S.saveConfig(c);
+        S.toast(c.auto ? '已开启自动云端同步' : '已切换为手动同步');
+        render();
+      };
+      document.getElementById('syncNowBtn').onclick = function(){ S.syncNow({ quiet: false }); };
+      document.getElementById('copyPairBtn').onclick = function(){
+        var c = S.loadConfig();
+        var code = S.encodePairCode(c.token, c.gistId);
+        copyText(code).then(function(ok){
+          if(ok) S.toast('已复制配对码，粘贴到平板或手机的本页即可同步', 2600);
+          else {
+            document.getElementById('pairTa').value = code;
+            document.getElementById('pairBox').classList.add('show');
+          }
+        });
+      };
+      document.getElementById('discBtn').onclick = function(){
+        if(confirm('确定断开此设备的云端同步？只会移除本机保存的 Token，不会删除本机或云端已有进度。')){
+          S.disconnect(); S.toast('已断开此设备同步'); render();
+        }
+      };
+    } else {
+      document.getElementById('eyeBtn').onclick = function(){
+        var inp = document.getElementById('tokenIn');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      };
+      document.getElementById('connBtn').onclick = function(){
+        var parsed = S.parseSyncInput(document.getElementById('tokenIn').value);
+        if(!parsed || !parsed.token){ S.toast('请先粘贴有效的 GitHub Token 或配对码'); return; }
+        var c = S.loadConfig();
+        c.token = parsed.token; c.gistId = parsed.gistId || ''; c.auto = true; c.lastErr = '';
+        S.saveConfig(c);
+        S.syncNow({ quiet: false }).then(function(ok){
+          if(!ok && /无效|权限/.test((S.loadConfig().lastErr || ''))){
+            S.disconnect();
+          }
+          render();
+        });
+      };
+    }
+
+    // Export / Import / Reset all
+    document.getElementById('expAllBtn').onclick = function(){
+      var payload = S.collectPayload();
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var d = new Date(), p = function(n){ return n<10?'0'+n:''+n; };
+      var a = document.createElement('a');
+      a.href = url; a.download = 'Z001全站进度备份-' + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + '.json';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+      S.toast('已导出全站 6 项数据备份');
+    };
+    document.getElementById('impAllBtn').onclick = function(){ document.getElementById('impFile').click(); };
+    document.getElementById('impFile').onchange = function(e){
+      var f = e.target.files && e.target.files[0];
+      if(!f) return;
+      var rd = new FileReader();
+      rd.onload = function(){
+        try{
+          var inc = JSON.parse(String(rd.result));
+          if(!inc || typeof inc !== 'object' || !inc.stores) throw new Error('请选择通过本页导出的 Z001 全站备份 JSON');
+          var cur = S.collectPayload();
+          var merged = S.mergePayloads(cur, inc);
+          merged.updatedAt = Date.now();
+          S.applyPayload(merged);
+          render();
+          if(S.loadConfig().token) S.syncNow({ quiet: false, forcePush: true });
+          else S.toast('导入并合并成功！');
+        }catch(err){ alert('导入失败：' + err.message); }
+        e.target.value = '';
+      };
+      rd.readAsText(f);
+    };
+    document.getElementById('resetAllBtn').onclick = function(){
+      var msg = S.loadConfig().token
+        ? '确定清空本机及云端 Gist 中的全部 Z001 学习记录与背诵进度？此操作不可撤销，建议先导出本地 JSON 备份。'
+        : '确定清空本机全部 Z001 学习记录与背诵进度？此操作不可撤销，建议先导出本地 JSON 备份。';
+      if(confirm(msg)){
+        S.resetAll().then(function(){ render(); S.toast('已清空全部学习记录'); });
+      }
+    };
+    document.getElementById('localThemeBtn').onclick = function(){
+      var tb = document.getElementById('zThemeBtn');
+      if(tb) tb.click();
+      render();
+    };
+  }
+
+  window.addEventListener('z001:synced', render);
+  if(window.Z001Sync) render();
+  else window.addEventListener('z001:sync-ready', render);
+})();
+</script>
+
+  </div>
+</div>
+<div class="z-synctoast" id="zSyncToast" role="status" aria-live="polite"></div>
+<script data-zshell="ui">
+(function(){
+  "use strict";
+  var html = document.documentElement;
+  var sb = document.getElementById('zSidebar');
+  var bd = document.getElementById('zBackdrop');
+  var mb = document.getElementById('zMenuBtn');
+  var tb = document.getElementById('zThemeBtn');
+  var mtb = document.getElementById('zMobThemeBtn');
+
+  function syncThemeUI(){
+    var dark = html.getAttribute('data-theme') === 'dark';
+    if(tb) tb.classList.toggle('on', dark);
+    if(mtb) mtb.textContent = dark ? '☀' : '☾';
+  }
+  function toggleTheme(){
+    var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    try{ localStorage.setItem('z001_theme', next); }catch(e){}
+    syncThemeUI();
+  }
+  function closeDrawer(){
+    if(sb) sb.classList.remove('open');
+    if(bd) bd.classList.remove('show');
+    document.body.classList.remove('z-nav-open');
+  }
+  if(mb) mb.onclick = function(){
+    if(!sb) return;
+    var open = !sb.classList.contains('open');
+    sb.classList.toggle('open', open);
+    if(bd) bd.classList.toggle('show', open);
+    document.body.classList.toggle('z-nav-open', open);
+  };
+  if(bd) bd.onclick = closeDrawer;
+  if(tb) tb.onclick = toggleTheme;
+  if(mtb) mtb.onclick = toggleTheme;
+  window.addEventListener('storage', function(e){
+    if(e.key === 'z001_theme'){
+      html.setAttribute('data-theme', e.newValue === 'dark' ? 'dark' : 'light');
+      syncThemeUI();
+    }
+  });
+  syncThemeUI();
+
+  // Auto-collapse sidebar during active full-screen mock exam terminal
+  if(document.body.getAttribute('data-page') === 'mock'){
+    var appEl = document.getElementById('app');
+    if(appEl && window.MutationObserver){
+      var checkExam = function(){
+        document.body.classList.toggle('z-exam-active', !!appEl.querySelector('.exam-top'));
+      };
+      new MutationObserver(checkExam).observe(appEl, {childList:true, subtree:true});
+      checkExam();
+    }
+  }
+
+  /* ========================================================================
+     Z001 Unified Cross-Device Cloud Sync (GitHub Secret Gist)
+     Syncs all 6 Z001 localStorage keys seamlessly across PC / Tablet / Phone
+     ======================================================================== */
+  var SYNC_KEY = 'z001_sync_v1';
+  var META_KEY = 'z001_sync_meta_v1';
+  var SYNC_FILE = 'z001-revision-progress.json';
+  var SYNC_DESC = 'Z001 综合能力复习台跨设备同步（自动创建，请勿删除）';
+  var DATA_KEYS = ['z001_v1', 'z001_en_v1', 'z001_logic_v1', 'z001_mock_v1', 'z001_srs_v1', 'z001_exam_check_v1'];
+  var DEFAULT_SYNC = { token:'', gistId:'', auto:true, lastSync:0, lastErr:'', user:'' };
+
+  var rawSetItem = Storage.prototype.setItem;
+  var rawRemoveItem = Storage.prototype.removeItem;
+  var isApplying = false;
+  var syncBusy = false, syncPending = false, syncTimer = null;
+
+  function showToast(msg, ms){
+    var el = document.getElementById('zSyncToast');
+    if(!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(function(){ el.classList.remove('show'); }, ms || 2200);
+  }
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSetRaw(k, v){ try{ rawSetItem.call(localStorage, k, v); }catch(e){} }
+  function lsDelRaw(k){ try{ rawRemoveItem.call(localStorage, k); }catch(e){} }
+  function lsJson(k){ try{ var r = lsGet(k); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+
+  function loadSync(){
+    var o = lsJson(SYNC_KEY);
+    return Object.assign({}, DEFAULT_SYNC, (o && typeof o === 'object') ? o : {});
+  }
+  function saveSync(s){ lsSetRaw(SYNC_KEY, JSON.stringify(s)); }
+  function loadMeta(){
+    var m = lsJson(META_KEY);
+    if(m && typeof m === 'object'){
+      m.keyTs = (m.keyTs && typeof m.keyTs === 'object') ? m.keyTs : {};
+      return m;
+    }
+    return { updatedAt:0, resetAt:0, keyTs:{} };
+  }
+  function saveMeta(m){ lsSetRaw(META_KEY, JSON.stringify(m)); }
+
+  function encodePairCode(token, gistId){
+    var payload = JSON.stringify({ t: token, g: gistId || '' });
+    return 'Z001-SYNC:' + btoa(unescape(encodeURIComponent(payload)));
+  }
+  function parseSyncInput(raw){
+    var s = String(raw || '').trim();
+    if(!s) return null;
+    if(s.indexOf('Z001-SYNC:') === 0){
+      try{
+        var obj = JSON.parse(decodeURIComponent(escape(atob(s.slice(10).trim()))));
+        if(obj && obj.t) return { token: String(obj.t).trim(), gistId: String(obj.g || '').trim() };
+      }catch(e){ return null; }
+      return null;
+    }
+    return { token: s, gistId: '' };
+  }
+
+  function collectPayload(){
+    var meta = loadMeta();
+    var stores = {};
+    DATA_KEYS.forEach(function(k){
+      var v = lsJson(k);
+      if(v !== null) stores[k] = v;
+    });
+    return {
+      app: 'Z001-sync',
+      v: 1,
+      updatedAt: meta.updatedAt || 0,
+      resetAt: meta.resetAt || 0,
+      keyTs: meta.keyTs || {},
+      stores: stores
+    };
+  }
+
+  function mergeQuizStore(a, b, isLogic){
+    if(!a) return b ? JSON.parse(JSON.stringify(b)) : null;
+    if(!b) return JSON.parse(JSON.stringify(a));
+    var out = Object.assign({ v:1, stat:{}, wrong:{}, mark:{} }, a, b);
+    out.v = 1;
+    // stat: keep higher attempt count n; if equal, keep higher ok
+    var sa = a.stat || {}, sb = b.stat || {}, sm = {};
+    var qids = Object.keys(sa).concat(Object.keys(sb));
+    var seen = {};
+    qids.forEach(function(id){
+      if(seen[id]) return; seen[id] = 1;
+      var x = sa[id], y = sb[id];
+      if(!x) sm[id] = { n: y.n||0, ok: y.ok||0 };
+      else if(!y) sm[id] = { n: x.n||0, ok: x.ok||0 };
+      else sm[id] = { n: Math.max(x.n||0, y.n||0), ok: Math.max(x.ok||0, y.ok||0) };
+    });
+    out.stat = sm;
+
+    // wrong: for each id, trust the device with more attempts on that id (so cleared wrongs stay cleared!)
+    var wa = a.wrong || {}, wb = b.wrong || {}, wm = {};
+    var wids = Object.keys(wa).concat(Object.keys(wb));
+    seen = {};
+    wids.forEach(function(id){
+      if(seen[id]) return; seen[id] = 1;
+      var na = (sa[id] && sa[id].n) || 0, nb = (sb[id] && sb[id].n) || 0;
+      if(na > nb){ if(id in wa) wm[id] = wa[id]; }
+      else if(nb > na){ if(id in wb) wm[id] = wb[id]; }
+      else {
+        if(isLogic){
+          var lx = wa[id], ly = wb[id];
+          if(lx && ly) wm[id] = { n: Math.max(lx.n||1, ly.n||1), s: Math.max(lx.s||0, ly.s||0) };
+          else wm[id] = lx || ly;
+        } else {
+          wm[id] = Math.max(Number(wa[id]||0), Number(wb[id]||0));
+        }
+      }
+    });
+    out.wrong = wm;
+
+    // mark / flag union
+    ['mark','flag'].forEach(function(fld){
+      if(a[fld] || b[fld]) out[fld] = Object.assign({}, a[fld]||{}, b[fld]||{});
+    });
+    // English card box max
+    if(a.card || b.card){
+      var ca = a.card || {}, cb = b.card || {}, cm = {};
+      Object.keys(ca).concat(Object.keys(cb)).forEach(function(w){
+        cm[w] = Math.max(Number(ca[w]||0), Number(cb[w]||0));
+      });
+      out.card = cm;
+    }
+    // Logic days max + exams deduped by ts
+    if(a.days || b.days){
+      var da = a.days || {}, db = b.days || {}, dm = {};
+      Object.keys(da).concat(Object.keys(db)).forEach(function(d){
+        var x = da[d] || {}, y = db[d] || {};
+        dm[d] = { n: Math.max(x.n||0, y.n||0), ok: Math.max(x.ok||0, y.ok||0) };
+      });
+      out.days = dm;
+    }
+    if(Array.isArray(a.exams) || Array.isArray(b.exams)){
+      var em = {};
+      (a.exams || []).concat(b.exams || []).forEach(function(ex){
+        if(ex) em[String(ex.ts || ex.date || Math.random())] = ex;
+      });
+      out.exams = Object.keys(em).map(function(k){ return em[k]; }).sort(function(x,y){ return (x.ts||0)-(y.ts||0); });
+    }
+    return out;
+  }
+
+  function mergeSrsStore(a, b, ta, tb){
+    if(!a) return b ? JSON.parse(JSON.stringify(b)) : null;
+    if(!b) return JSON.parse(JSON.stringify(a));
+    var out = { v:1, cards:{}, daily:{}, cfg: (tb > ta ? (b.cfg || a.cfg) : (a.cfg || b.cfg)) || {} };
+    var ca = a.cards || {}, cb = b.cards || {}, seen = {};
+    Object.keys(ca).concat(Object.keys(cb)).forEach(function(id){
+      if(seen[id]) return; seen[id] = 1;
+      var x = ca[id], y = cb[id];
+      if(!x) out.cards[id] = Object.assign({}, y);
+      else if(!y) out.cards[id] = Object.assign({}, x);
+      else {
+        var pick = ((y.due||0) > (x.due||0) || ((y.due||0)===(x.due||0) && (y.reps||0)>(x.reps||0))) ? y : x;
+        out.cards[id] = Object.assign({}, pick, { star: (x.star || y.star) ? 1 : 0 });
+      }
+    });
+    var da = a.daily || {}, db = b.daily || {};
+    Object.keys(da).concat(Object.keys(db)).forEach(function(d){
+      var x = da[d] || {}, y = db[d] || {};
+      out.daily[d] = {
+        newDone: Math.max(x.newDone||0, y.newDone||0),
+        revDone: Math.max(x.revDone||0, y.revDone||0),
+        quizDone: Math.max(x.quizDone||0, y.quizDone||0)
+      };
+    });
+    return out;
+  }
+
+  function mergePayloads(L, R){
+    if(!R || typeof R !== 'object' || !R.stores) return L;
+    var lRes = Number(L.resetAt || 0), rRes = Number(R.resetAt || 0);
+    if(lRes > rRes) return L;
+    if(rRes > lRes) return R;
+
+    var out = {
+      app: 'Z001-sync', v: 1,
+      updatedAt: Math.max(Number(L.updatedAt||0), Number(R.updatedAt||0)),
+      resetAt: Math.max(lRes, rRes),
+      keyTs: {},
+      stores: {}
+    };
+    var lkt = L.keyTs || {}, rkt = R.keyTs || {};
+    DATA_KEYS.forEach(function(k){
+      var ta = Number(lkt[k] || L.updatedAt || 0), tb = Number(rkt[k] || R.updatedAt || 0);
+      out.keyTs[k] = Math.max(ta, tb);
+      var a = L.stores[k] || null, b = R.stores[k] || null;
+      if(!a && !b) return;
+      if(k === 'z001_v1' || k === 'z001_en_v1'){
+        out.stores[k] = mergeQuizStore(a, b, false);
+      } else if(k === 'z001_logic_v1'){
+        out.stores[k] = mergeQuizStore(a, b, true);
+      } else if(k === 'z001_srs_v1'){
+        out.stores[k] = mergeSrsStore(a, b, ta, tb);
+      } else if(k === 'z001_exam_check_v1'){
+        if(!a) out.stores[k] = b;
+        else if(!b) out.stores[k] = a;
+        else out.stores[k] = tb > ta ? b : (ta > tb ? a : Object.assign({}, a, b));
+      } else if(k === 'z001_mock_v1'){
+        var now = Date.now();
+        var va = a && a.endAt > now ? a : null;
+        var vb = b && b.endAt > now ? b : null;
+        if(va && vb){
+          var ca = Object.keys(va.answers||{}).length, cb = Object.keys(vb.answers||{}).length;
+          out.stores[k] = (cb > ca || (cb === ca && (vb.startedAt||0) > (va.startedAt||0))) ? vb : va;
+        } else if(va || vb){
+          out.stores[k] = va || vb;
+        }
+      }
+    });
+    return out;
+  }
+
+  function payloadSig(p){
+    return JSON.stringify({ resetAt: Number(p && p.resetAt || 0), stores: (p && p.stores) || {} });
+  }
+
+  function applyPayload(p){
+    isApplying = true;
+    try{
+      DATA_KEYS.forEach(function(k){
+        if(p.stores && p.stores[k] != null) lsSetRaw(k, JSON.stringify(p.stores[k]));
+        else lsDelRaw(k);
+      });
+      saveMeta({ updatedAt: p.updatedAt || Date.now(), resetAt: p.resetAt || 0, keyTs: p.keyTs || {} });
+    }finally{
+      isApplying = false;
+    }
+  }
+
+  function updateBadges(state){
+    var SYNC = loadSync();
+    var els = [document.getElementById('zSyncDesk'), document.getElementById('zSyncMob')].filter(Boolean);
+    els.forEach(function(el){
+      if(!SYNC.token){ el.style.display = 'none'; return; }
+      el.style.display = 'inline-flex';
+      el.classList.remove('busy', 'err');
+      if(state === 'busy'){ el.classList.add('busy'); el.textContent = '☁ 同步中'; el.title = '正在与 GitHub Gist 同步…'; }
+      else if(state === 'err' || SYNC.lastErr){ el.classList.add('err'); el.textContent = '☁ 离线'; el.title = SYNC.lastErr || '暂未连接，点击重试同步'; }
+      else { el.textContent = '☁ 已同步'; el.title = SYNC.lastSync ? ('上次同步：' + new Date(SYNC.lastSync).toLocaleString('zh-CN') + '（点击立即同步）') : '点击立即同步'; }
+    });
+  }
+
+  async function ghReq(token, path, opt){
+    var o = opt || {};
+    var headers = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' };
+    if(o.body) headers['Content-Type'] = 'application/json';
+    var res = await fetch('https://api.github.com' + path, { method: o.method || 'GET', headers: headers, body: o.body });
+    if(res.status === 401 || res.status === 403) throw new Error('GitHub Token 无效或未勾选 gist 权限');
+    if(res.status === 404) return { __notFound: true };
+    if(!res.ok) throw new Error('GitHub 同步失败（HTTP ' + res.status + '）');
+    return res.json();
+  }
+
+  async function syncNow(opts){
+    var o = opts || {};
+    var SYNC = loadSync();
+    if(!SYNC.token) return false;
+    if(typeof navigator !== 'undefined' && navigator.onLine === false){
+      SYNC.lastErr = '当前处于离线状态，恢复联网后将自动同步';
+      saveSync(SYNC); updateBadges('err');
+      if(!o.quiet) showToast(SYNC.lastErr, 2600);
+      return false;
+    }
+    if(syncBusy){ syncPending = true; return false; }
+    syncBusy = true;
+    updateBadges('busy');
+    try{
+      var gist = null;
+      var bust = '_=' + Date.now();
+      if(SYNC.gistId){
+        var g = await ghReq(SYNC.token, '/gists/' + encodeURIComponent(SYNC.gistId) + '?' + bust);
+        if(g && !g.__notFound) gist = g;
+        else { SYNC.gistId = ''; saveSync(SYNC); }
+      }
+      if(!gist){
+        var list = await ghReq(SYNC.token, '/gists?per_page=100&' + bust);
+        if(Array.isArray(list)){
+          var hit = list.find(function(x){ return x && x.files && x.files[SYNC_FILE]; });
+          if(hit){
+            SYNC.gistId = hit.id;
+            gist = await ghReq(SYNC.token, '/gists/' + encodeURIComponent(hit.id) + '?' + bust);
+          }
+        }
+      }
+      var localP = collectPayload();
+      if(!gist){
+        localP.updatedAt = Date.now();
+        var created = await ghReq(SYNC.token, '/gists', {
+          method: 'POST',
+          body: JSON.stringify({
+            description: SYNC_DESC,
+            public: false,
+            files: (function(){ var f={}; f[SYNC_FILE] = { content: JSON.stringify(localP, null, 2) }; return f; })()
+          })
+        });
+        SYNC.gistId = created.id;
+        SYNC.user = (created.owner && created.owner.login) || SYNC.user;
+        SYNC.lastSync = Date.now(); SYNC.lastErr = '';
+        saveSync(SYNC); updateBadges('ok');
+        window.dispatchEvent(new CustomEvent('z001:synced', { detail: { localChanged: false } }));
+        if(!o.quiet) showToast('云端同步已建立并上传进度');
+        return true;
+      }
+
+      if(gist.owner && gist.owner.login) SYNC.user = gist.owner.login;
+      var remoteText = '';
+      var gf = gist.files && gist.files[SYNC_FILE];
+      if(gf){
+        if(gf.truncated && gf.raw_url){
+          var rr = await fetch(gf.raw_url);
+          remoteText = await rr.text();
+        } else {
+          remoteText = gf.content || '';
+        }
+      }
+      var remoteP = null;
+      try{ remoteP = remoteText ? JSON.parse(remoteText) : null; }catch(e){ remoteP = null; }
+
+      var beforeSig = payloadSig(localP);
+      var remoteSig = remoteP ? payloadSig(remoteP) : '';
+      var merged = remoteP ? mergePayloads(localP, remoteP) : localP;
+      var mergedSig = payloadSig(merged);
+
+      var localChanged = mergedSig !== beforeSig;
+      var remoteChanged = !remoteP || mergedSig !== remoteSig || !!o.forcePush;
+
+      if(localChanged){
+        applyPayload(merged);
+      }
+      if(remoteChanged){
+        merged.updatedAt = Date.now();
+        applyPayload(merged);
+        await ghReq(SYNC.token, '/gists/' + encodeURIComponent(SYNC.gistId), {
+          method: 'PATCH',
+          body: JSON.stringify({
+            description: SYNC_DESC,
+            files: (function(){ var f={}; f[SYNC_FILE] = { content: JSON.stringify(merged, null, 2) }; return f; })()
+          })
+        });
+      }
+
+      SYNC.lastSync = Date.now(); SYNC.lastErr = '';
+      saveSync(SYNC); updateBadges('ok');
+      window.dispatchEvent(new CustomEvent('z001:synced', { detail: { localChanged: localChanged } }));
+      if(!o.quiet) showToast(localChanged ? '已同步并合并云端最新进度' : '云端进度已是最新');
+      return true;
+    }catch(e){
+      SYNC.lastErr = (e && e.message) ? e.message : '同步失败，请稍后重试';
+      saveSync(SYNC); updateBadges('err');
+      window.dispatchEvent(new CustomEvent('z001:synced', { detail: { error: SYNC.lastErr } }));
+      if(!o.quiet) showToast(SYNC.lastErr, 3000);
+      return false;
+    }finally{
+      syncBusy = false;
+      if(syncPending){
+        syncPending = false;
+        setTimeout(function(){ syncNow({ quiet: true }); }, 1500);
+      }
+    }
+  }
+
+  function scheduleSync(){
+    var SYNC = loadSync();
+    if(!SYNC.token || !SYNC.auto) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(function(){ syncNow({ quiet: true }); }, 4000);
+  }
+
+  // Intercept localStorage writes on Z001 data keys across ALL 9 pages for zero-touch auto-sync
+  Storage.prototype.setItem = function(k, v){
+    rawSetItem.apply(this, arguments);
+    if(this === localStorage && !isApplying && DATA_KEYS.indexOf(k) >= 0){
+      var m = loadMeta();
+      var now = Date.now();
+      m.updatedAt = now; m.keyTs[k] = now;
+      saveMeta(m);
+      scheduleSync();
+    }
+  };
+  Storage.prototype.removeItem = function(k){
+    rawRemoveItem.apply(this, arguments);
+    if(this === localStorage && !isApplying && DATA_KEYS.indexOf(k) >= 0){
+      var m = loadMeta();
+      var now = Date.now();
+      m.updatedAt = now; m.keyTs[k] = now;
+      saveMeta(m);
+      scheduleSync();
+    }
+  };
+
+  var sd = document.getElementById('zSyncDesk');
+  var sm = document.getElementById('zSyncMob');
+  if(sd) sd.onclick = function(){ syncNow({ quiet: false }); };
+  if(sm) sm.onclick = function(){ syncNow({ quiet: false }); };
+
+  window.addEventListener('storage', function(e){
+    if(e.key === SYNC_KEY) updateBadges();
+  });
+  window.addEventListener('online', function(){
+    var s = loadSync();
+    if(s.token && s.auto) syncNow({ quiet: true });
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible'){
+      var s = loadSync();
+      if(s.token && s.auto && (Date.now() - (s.lastSync || 0)) > 30000) syncNow({ quiet: true });
+    }
+  });
+
+  // Expose public API for Settings page & Portal auto-refresh
+  window.Z001Sync = {
+    DATA_KEYS: DATA_KEYS,
+    loadConfig: loadSync,
+    saveConfig: function(s){ saveSync(s); updateBadges(); },
+    encodePairCode: encodePairCode,
+    parseSyncInput: parseSyncInput,
+    collectPayload: collectPayload,
+    mergePayloads: mergePayloads,
+    applyPayload: applyPayload,
+    syncNow: syncNow,
+    disconnect: function(){
+      clearTimeout(syncTimer);
+      saveSync(Object.assign({}, DEFAULT_SYNC));
+      updateBadges();
+    },
+    resetAll: function(){
+      var now = Date.now();
+      var empty = { app:'Z001-sync', v:1, updatedAt:now, resetAt:now, keyTs:{}, stores:{} };
+      applyPayload(empty);
+      var s = loadSync();
+      if(s.token) return syncNow({ quiet: false, forcePush: true });
+      return Promise.resolve(true);
+    },
+    toast: showToast
+  };
+
+  updateBadges();
+  window.dispatchEvent(new Event('z001:sync-ready'));
+  (function initPull(){
+    var s = loadSync();
+    if(s.token && s.auto && (Date.now() - (s.lastSync || 0)) > 12000){
+      setTimeout(function(){ syncNow({ quiet: true }); }, 900);
+    }
+  })();
+})();
+</script>
+</body>
+</html>
